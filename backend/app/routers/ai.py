@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import or_
 import httpx
 from ..core.database import get_db
 from ..core.config import settings
@@ -32,6 +33,7 @@ class GoogleEvent(BaseModel):
 
 @router.post("/search", response_model=List[SearchResult])
 async def semantic_search(payload: SearchQuery, db: Session = Depends(get_db)):
+    # Try AI vector search first
     async with httpx.AsyncClient(timeout=30) as client:
         try:
             resp = await client.post(
@@ -52,9 +54,46 @@ async def semantic_search(payload: SearchQuery, db: Session = Depends(get_db)):
                         date_start=event.date_start,
                         location=event.location,
                     ))
-            return enriched
+            if enriched:
+                return enriched
         except Exception:
-            return []
+            pass
+
+    # Fallback: database text search when AI service unavailable or empty
+    q = payload.query.strip()
+    conditions = [
+        Event.title.ilike(f"%{q}%"),
+        Event.description.ilike(f"%{q}%"),
+        Event.event_type.ilike(f"%{q}%"),
+        Event.location.ilike(f"%{q}%"),
+    ]
+    # Also match singular form (e.g. "meetups" → "meetup")
+    if q.endswith("s") and len(q) > 2:
+        q_singular = q[:-1]
+        conditions += [
+            Event.title.ilike(f"%{q_singular}%"),
+            Event.description.ilike(f"%{q_singular}%"),
+            Event.event_type.ilike(f"%{q_singular}%"),
+        ]
+    events = (
+        db.query(Event)
+        .filter(Event.status != "cancelled", or_(*conditions))
+        .order_by(Event.date_start)
+        .limit(payload.limit)
+        .all()
+    )
+    return [
+        SearchResult(
+            event_id=e.id,
+            title=e.title,
+            description=e.description,
+            event_type=e.event_type,
+            score=0.75,
+            date_start=e.date_start,
+            location=e.location,
+        )
+        for e in events
+    ]
 
 
 @router.post("/recommend")
