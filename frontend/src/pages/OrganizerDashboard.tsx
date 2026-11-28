@@ -5,7 +5,7 @@ import { useAuthStore } from '../store/authStore'
 import type { Event, Registration } from '../types'
 import {
   LayoutGrid, ClipboardList, Users, Settings,
-  UserCheck, Clock, AlertCircle, CheckCircle, Plus
+  UserCheck, Clock, AlertCircle, CheckCircle
 } from 'lucide-react'
 
 type DashTab = 'overview' | 'registrations' | 'settings'
