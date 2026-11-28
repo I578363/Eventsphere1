@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from datetime import datetime, date, timedelta
 from typing import Optional, List
@@ -91,7 +91,6 @@ def get_featured(db: Session = Depends(get_db)):
 
 @router.get("/", response_model=List[EventResponse])
 def list_events(
-    response: Response,
     event_type: Optional[str] = Query(None),
     location: Optional[str] = Query(None),
     date_filter: Optional[str] = Query(None),
@@ -99,7 +98,6 @@ def list_events(
     featured: Optional[bool] = Query(None),
     db: Session = Depends(get_db),
 ):
-    response.headers["Cache-Control"] = "no-store"
     q = db.query(Event).filter(Event.status != "cancelled")
     if event_type:
         q = q.filter(Event.event_type == event_type)
