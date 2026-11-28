@@ -269,9 +269,9 @@ export default function AISearchPage() {
 
             {googleError ? (
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 text-center">
-                <p className="text-sm font-medium text-amber-700 mb-1">SerpAPI key not configured</p>
+                <p className="text-sm font-medium text-amber-700 mb-1">Google Events unavailable</p>
                 <p className="text-xs text-amber-600">
-                  Add your free SerpAPI key to <code className="bg-amber-100 px-1 rounded">docker-compose.yml</code> → <code className="bg-amber-100 px-1 rounded">SERPAPI_KEY</code> and restart.
+                  Could not fetch Google Events. Please try again later.
                 </p>
               </div>
             ) : googleLoading ? (
