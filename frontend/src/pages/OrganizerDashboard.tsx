@@ -39,7 +39,7 @@ export default function OrganizerDashboard() {
 
   useEffect(() => {
     if (!token) return
-    api.get('/events/')
+    api.get('/events')
       .then(async (r: { data: Event[] }) => {
         const mine = (r.data as Event[]).filter(e => e.organizer.id === user?.id)
         setMyEvents(mine)

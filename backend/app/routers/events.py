@@ -26,6 +26,7 @@ def _upsert_tags(db: Session, tag_names: List[str]) -> List[Tag]:
 
 
 @router.post("/", response_model=EventResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=EventResponse, status_code=status.HTTP_201_CREATED)
 def create_event(
     data: EventCreate,
     db: Session = Depends(get_db),
@@ -90,6 +91,7 @@ def get_featured(db: Session = Depends(get_db)):
 
 
 @router.get("/", response_model=List[EventResponse])
+@router.get("", response_model=List[EventResponse])
 def list_events(
     event_type: Optional[str] = Query(None),
     location: Optional[str] = Query(None),

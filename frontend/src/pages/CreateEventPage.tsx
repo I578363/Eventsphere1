@@ -70,7 +70,7 @@ export default function CreateEventPage() {
         tags: form.tags.split(',').map(t => t.trim()).filter(Boolean),
         registration_deadline: form.registration_deadline || undefined,
       }
-      const { data } = await api.post('/events/', payload)
+      const { data } = await api.post('/events', payload)
       toast.success('Event created!')
       navigate(`/events/${data.id}`)
     } catch (err: unknown) {

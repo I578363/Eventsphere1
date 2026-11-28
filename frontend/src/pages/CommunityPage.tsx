@@ -27,7 +27,7 @@ export default function CommunityPage() {
     setLoading(true)
     try {
       const params = filter ? { post_type: filter } : {}
-      const { data } = await api.get('/posts/', { params })
+      const { data } = await api.get('/posts', { params })
       setPosts(data)
     } catch {
       setPosts([])
@@ -50,7 +50,7 @@ export default function CommunityPage() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
-      const { data } = await api.post('/posts/', form)
+      const { data } = await api.post('/posts', form)
       setPosts(ps => [data, ...ps])
       setShowForm(false)
       setForm({ title: '', content: '', post_type: 'discussion' })

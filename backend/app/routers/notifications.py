@@ -8,6 +8,7 @@ router = APIRouter(prefix="/api/notifications", tags=["notifications"])
 
 
 @router.get("/")
+@router.get("")
 def get_notifications(db: Session = Depends(get_db), current: User = Depends(get_current_user)):
     return (
         db.query(Notification)

@@ -42,7 +42,7 @@ export default function MessagesPage() {
 
   useEffect(() => {
     setLoadingEvents(true)
-    api.get('/events/')
+    api.get('/events')
       .then(r => setEvents(r.data))
       .catch(() => setEvents([]))
       .finally(() => setLoadingEvents(false))
@@ -54,7 +54,7 @@ export default function MessagesPage() {
     setQuestions([])
     setCommentsMap({})
     setShowAskForm(false)
-    api.get('/posts/', { params: { event_id: selectedEvent.id, post_type: 'question', limit: 50 } })
+    api.get('/posts', { params: { event_id: selectedEvent.id, post_type: 'question', limit: 50 } })
       .then(async r => {
         const posts: Post[] = r.data
         setQuestions(posts)
@@ -77,7 +77,7 @@ export default function MessagesPage() {
     if (!selectedEvent) return
     setSubmitting(true)
     try {
-      const { data } = await api.post('/posts/', {
+      const { data } = await api.post('/posts', {
         ...askForm,
         post_type: 'question',
         event_id: selectedEvent.id,

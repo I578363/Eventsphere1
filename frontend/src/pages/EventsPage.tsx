@@ -85,7 +85,7 @@ export default function EventsPage() {
     if (appliedDate)     params.date_filter  = appliedDate
     if (appliedLocation) params.location     = appliedLocation
     if (appliedSearch)   params.search       = appliedSearch
-    api.get('/events/', { params })
+    api.get('/events', { params })
       .then(r => setEvents(Array.isArray(r.data) ? r.data : []))
       .catch(err => {
         setEvents([])

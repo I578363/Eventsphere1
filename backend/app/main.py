@@ -47,6 +47,7 @@ app = FastAPI(
     version=settings.VERSION,
     description="AI-powered event discovery and community platform",
     lifespan=lifespan,
+    redirect_slashes=False,
 )
 
 app.add_middleware(

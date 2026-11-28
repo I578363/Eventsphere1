@@ -28,7 +28,7 @@ export default function TopBar() {
 
   useEffect(() => {
     if (!user) return
-    api.get('/notifications/').then((r: { data: Notification[] }) => {
+    api.get('/notifications').then((r: { data: Notification[] }) => {
       setNotifications(r.data)
     }).catch(() => {})
   }, [user])

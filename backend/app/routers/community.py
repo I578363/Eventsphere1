@@ -10,6 +10,7 @@ router = APIRouter(prefix="/api/posts", tags=["community"])
 
 
 @router.post("/", response_model=PostResponse, status_code=201)
+@router.post("", response_model=PostResponse, status_code=201)
 def create_post(payload: PostCreate, db: Session = Depends(get_db), current: User = Depends(get_current_user)):
     post = Post(**payload.model_dump(), author_id=current.id)
     db.add(post)
@@ -19,6 +20,7 @@ def create_post(payload: PostCreate, db: Session = Depends(get_db), current: Use
 
 
 @router.get("/", response_model=List[PostResponse])
+@router.get("", response_model=List[PostResponse])
 def list_posts(skip: int = 0, limit: int = 20, post_type: str = None, event_id: int = None, db: Session = Depends(get_db)):
     q = db.query(Post)
     if post_type:

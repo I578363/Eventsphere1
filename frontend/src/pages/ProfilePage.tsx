@@ -71,7 +71,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!user) return
-    api.get('/events/').then((r: { data: Event[] }) => {
+    api.get('/events').then((r: { data: Event[] }) => {
       const all: Event[] = r.data
       setMyEvents(all.filter(e => e.organizer.id === user.id))
     }).catch(() => {})

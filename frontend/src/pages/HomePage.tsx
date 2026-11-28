@@ -304,7 +304,7 @@ export default function HomePage() {
     api.get('/events/upcoming')
       .then(r => setUpcoming(r.data.slice(0, 3)))
       .catch(() =>
-        api.get('/events/').then(r => setUpcoming(r.data.slice(0, 3))).catch(() => {})
+        api.get('/events').then(r => setUpcoming(r.data.slice(0, 3))).catch(() => {})
       )
   }, [])
 
