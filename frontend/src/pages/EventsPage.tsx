@@ -56,6 +56,7 @@ export default function EventsPage() {
   const [searchParams]      = useSearchParams()
   const [events, setEvents] = useState<Event[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   // Pending: what the user has selected but not yet applied
   const [pendingCategory, setPendingCategory] = useState(searchParams.get('event_type') || '')
@@ -78,14 +79,18 @@ export default function EventsPage() {
 
   useEffect(() => {
     setLoading(true)
-    const params = new URLSearchParams()
-    if (appliedCategory) params.set('event_type', appliedCategory)
-    if (appliedDate)     params.set('date_filter', appliedDate)
-    if (appliedLocation) params.set('location', appliedLocation)
-    if (appliedSearch)   params.set('search', appliedSearch)
-    api.get(`/events/?${params}`)
-      .then(r => setEvents(r.data))
-      .catch(() => setEvents([]))
+    setError(null)
+    const params: Record<string, string> = {}
+    if (appliedCategory) params.event_type   = appliedCategory
+    if (appliedDate)     params.date_filter  = appliedDate
+    if (appliedLocation) params.location     = appliedLocation
+    if (appliedSearch)   params.search       = appliedSearch
+    api.get('/events/', { params })
+      .then(r => setEvents(Array.isArray(r.data) ? r.data : []))
+      .catch(err => {
+        setEvents([])
+        setError(err?.response?.data?.detail || err?.message || 'Failed to load events')
+      })
       .finally(() => setLoading(false))
   }, [appliedCategory, appliedDate, appliedLocation, appliedSearch])
 
@@ -230,6 +235,17 @@ export default function EventsPage() {
           {/* Event list */}
           {loading ? (
             <div className="text-center py-20 text-gray-400 text-sm">Loading events...</div>
+          ) : error ? (
+            <div className="text-center py-20">
+              <p className="text-red-500 text-sm font-medium mb-2">Could not load events</p>
+              <p className="text-gray-400 text-xs mb-4">{error}</p>
+              <button
+                onClick={applyFilters}
+                className="text-sm text-indigo-600 underline"
+              >
+                Try again
+              </button>
+            </div>
           ) : events.length === 0 ? (
             <div className="text-center py-20 text-gray-400 text-sm">No events found.</div>
           ) : (
