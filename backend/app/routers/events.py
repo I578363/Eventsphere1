@@ -96,11 +96,10 @@ def list_events(
     date_filter: Optional[str] = Query(None),
     search: Optional[str] = Query(None),
     featured: Optional[bool] = Query(None),
-    response: Response = None,
+    response: Response,
     db: Session = Depends(get_db),
 ):
-    if response:
-        response.headers["Cache-Control"] = "no-store"
+    response.headers["Cache-Control"] = "no-store"
     q = db.query(Event).filter(Event.status != "cancelled")
     if event_type:
         q = q.filter(Event.event_type == event_type)
