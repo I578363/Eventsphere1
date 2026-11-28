@@ -440,15 +440,6 @@ export default function OrganizerDashboard() {
       </div>
 
       {/* Bottom CTA */}
-      <div className="mt-6 flex justify-start">
-        <Link
-          to="/events/create"
-          className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors"
-        >
-          <Plus size={15}/> Create Event
-        </Link>
-      </div>
-
     </div>
   )
 }
