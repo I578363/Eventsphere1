@@ -91,12 +91,12 @@ def get_featured(db: Session = Depends(get_db)):
 
 @router.get("/", response_model=List[EventResponse])
 def list_events(
+    response: Response,
     event_type: Optional[str] = Query(None),
     location: Optional[str] = Query(None),
     date_filter: Optional[str] = Query(None),
     search: Optional[str] = Query(None),
     featured: Optional[bool] = Query(None),
-    response: Response,
     db: Session = Depends(get_db),
 ):
     response.headers["Cache-Control"] = "no-store"
