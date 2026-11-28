@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: eventsphere
       POSTGRES_USER: esphere
-      POSTGRES_PASSWORD: esphere_pass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-esphere_pass}
     ports:
       - "5433:5432"
     volumes:
@@ -20,12 +20,12 @@ services:
     ports:
       - "8100:8000"
     environment:
-      DATABASE_URL: postgresql://esphere:esphere_pass@postgres:5432/eventsphere
-      SECRET_KEY: dev-secret-change-in-production
+      DATABASE_URL: postgresql://esphere:${POSTGRES_PASSWORD:-esphere_pass}@postgres:5432/eventsphere
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-change-in-production}
       AI_SERVICE_URL: http://ai-service:8001
       OLLAMA_BASE_URL: http://host.docker.internal:11434
       CORS_ORIGINS: '["http://localhost:3000","http://localhost:5173"]'
-      SERPAPI_KEY: "a99d29cc4f302a79006654b9ec5ca9c6e5cb4634c31ebad3a8bb46cc6908dca2"
+      SERPAPI_KEY: ${SERPAPI_KEY:-}
     depends_on:
       postgres:
         condition: service_healthy

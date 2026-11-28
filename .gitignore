@@ -17,6 +17,7 @@ dist/
 *.pem
 *.p12
 backend/.env
+.env
 
 # OS
 .DS_Store
