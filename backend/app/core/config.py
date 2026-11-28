@@ -16,7 +16,8 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = "llama3.2"
     SERPAPI_KEY: str = ""
 
-    CORS_ORIGINS: list[str] = ["http://localhost:3000", "http://localhost:5173"]
+    CORS_ORIGINS: list[str] = ["http://localhost:3000", "http://localhost:5173", "http://localhost:3001"]
+    CORS_ALLOW_ALL: bool = False
 
     class Config:
         env_file = ".env"
