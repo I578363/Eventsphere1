@@ -12,10 +12,12 @@ Base.metadata.create_all(bind=engine)
 
 
 async def _index_all_events():
+    if "localhost" in settings.AI_SERVICE_URL:
+        return
     db = SessionLocal()
     try:
         published = db.query(Event).filter(Event.status == "published").all()
-        async with httpx.AsyncClient(timeout=10) as client:
+        async with httpx.AsyncClient(timeout=2) as client:
             for event in published:
                 try:
                     await client.post(
