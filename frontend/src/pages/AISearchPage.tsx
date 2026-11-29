@@ -45,7 +45,7 @@ export default function AISearchPage() {
   const [loading, setLoading]               = useState(false)
   const [googleLoading, setGoogleLoading]   = useState(false)
   const [searched, setSearched]             = useState(false)
-  const [googleError, setGoogleError]       = useState<string | false>(false)
+  const [googleError, setGoogleError]       = useState(false)
   const [activeType, setActiveType]         = useState('')
   const [location, setLocation]             = useState('')
 
@@ -58,10 +58,9 @@ export default function AISearchPage() {
         event_type: eventType,
       })
       setGoogleResults(data)
-    } catch (err: unknown) {
+    } catch {
       setGoogleResults([])
-      const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail
-      setGoogleError(detail || 'Could not fetch Google Events')
+      setGoogleError(true)
     } finally {
       setGoogleLoading(false)
     }
@@ -272,7 +271,7 @@ export default function AISearchPage() {
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 text-center">
                 <p className="text-sm font-medium text-amber-700 mb-1">Google Events unavailable</p>
                 <p className="text-xs text-amber-600">
-                  {typeof googleError === 'string' ? googleError : 'Could not fetch Google Events. Please try again later.'}
+                  Could not fetch Google Events. Please try again later.
                 </p>
               </div>
             ) : googleLoading ? (

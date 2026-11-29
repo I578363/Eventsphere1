@@ -175,8 +175,6 @@ async def google_events_search(payload: GoogleEventsQuery):
                 },
             )
             data = resp.json()
-            if "error" in data:
-                raise HTTPException(status_code=503, detail=data["error"])
             events_raw = data.get("events_results", [])
             results = []
             for ev in events_raw:
